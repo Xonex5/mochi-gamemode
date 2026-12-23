@@ -1,0 +1,20 @@
+[package]
+name = "mochi-plugin-gamemode"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "gamemode"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+mochi-sdk = { git = "https://github.com/DavidutzDev/mochi", tag = "v0.4.8" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }

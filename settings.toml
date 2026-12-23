@@ -1,0 +1,45 @@
+# Game mode: while a game runs, do not disturb, the performance power profile
+# and keep awake are on, and the crosshair for the games that ask. When the
+# last game closes, each goes back to what it was. It uses the notifications
+# and power modules and the crosshair plugin, and skips the ones that aren't
+# enabled.
+[module.gamemode]
+# What a game turns on, unless its own table below says otherwise.
+# Do not disturb: only critical notifications pop up.
+# dnd = true
+# The performance power profile. Needs power-profiles-daemon or another
+# service with the same interface, like tuned-ppd.
+# performance = true
+# Keep the screen on and the machine awake.
+# awake = true
+# Show the crosshair plugin's crosshair.
+# crosshair = false
+
+# How long a closed game still counts as running, in seconds. It covers a
+# launcher that gives way to its game and a game that restarts itself.
+# grace_seconds = 5
+
+# A bubble next to the island while game mode is on.
+# bubble = true
+
+# Window classes that are games too, like "osu!" or "supertuxkart". Steam's
+# games, Roblox in Sober and Minecraft are found without this. A Steam app id
+# here, like "431960", makes a Steam app that isn't counted a game.
+# include = []
+# What isn't a game after all: a window class, a Steam app id like "1234560",
+# "sober" or "minecraft". `mochi ipc gamemode status` shows each running
+# game's key between brackets.
+# exclude = []
+
+# One table per game changes any of dnd, performance, awake and crosshair
+# for that game. Its key is the game's: a Steam app id, "sober", "minecraft",
+# or a window class, which then counts as a game. With two games open,
+# whatever either wants is on.
+#
+#   [module.gamemode.games.381210]
+#   crosshair = true
+#
+#   [module.gamemode.games.sober]
+#   performance = false
+#   crosshair = true
+# games = {}

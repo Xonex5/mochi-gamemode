@@ -1,0 +1,56 @@
+# While a game runs: do not disturb, the performance power profile, keep
+# awake and, for the games that ask, the crosshair. When the last game
+# closes, each goes back to what it was.
+
+[plugin]
+id = "gamemode"
+name = "Game mode"
+version = "0.1.0"
+description = "Do not disturb, performance and keep awake while a game runs, put back when it closes"
+authors = ["Xonex5"]
+api = 1
+
+[backend]
+exec = "bin/gamemode"
+build = "cargo build --release --locked --target-dir target && install -Dm755 target/release/gamemode bin/gamemode"
+
+[uses]
+# What each value is now, to know what to put back. A module that isn't
+# enabled sends nothing, and game mode leaves it alone.
+state = ["notifications", "power", "crosshair"]
+
+[bubbles]
+area = "right"
+group = "status"
+order = -2
+
+[[actions]]
+name = "status"
+description = "Print whether game mode is on, the games running and what each setting does"
+
+[[actions]]
+name = "on"
+description = "Turn game mode on by hand, with no game, until off"
+
+[[actions]]
+name = "off"
+description = "Turn game mode off: for good when on by hand, until they close for the games running"
+
+[[actions]]
+name = "auto"
+description = "Whether a game starting turns game mode on"
+args = [{ name = "state", kind = "choice", choices = ["on", "off", "toggle"], description = "On, off, or flip it" }]
+
+[[contributions]]
+target = "control-center"
+kind = "card"
+id = "status"
+view = "Card"
+title = "Game mode"
+icon = "sports_esports"
+order = 16
+options = { span = 2 }
+
+[settings.grace_seconds]
+min = 0
+max = 60
