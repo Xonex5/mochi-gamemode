@@ -17,19 +17,23 @@ Item {
     readonly property var marks: [
         {
             "key": "dnd",
-            "icon": "moon"
+            "icon": "moon",
+            "label": "Do not disturb"
         },
         {
             "key": "performance",
-            "icon": "bolt"
+            "icon": "bolt",
+            "label": "Performance"
         },
         {
             "key": "awake",
-            "icon": "coffee"
+            "icon": "coffee",
+            "label": "Keep awake"
         },
         {
             "key": "crosshair",
-            "icon": "gps_fixed"
+            "icon": "gps_fixed",
+            "label": "Crosshair"
         }
     ]
 
@@ -133,8 +137,8 @@ Item {
             }
         }
 
-        // One mark per setting: filled with the accent when game mode
-        // turned it on, lit when it's on anyway, dim when it's off.
+        // One mark per setting, with its name: filled with the accent when
+        // game mode turned it on, lit when it's on anyway, dim when it's off.
         Row {
             width: parent.width
             spacing: Theme.spaceSmall
@@ -151,8 +155,8 @@ Item {
                     readonly property bool ours: on && setting?.status === "on"
 
                     width: (content.width - 3 * Theme.spaceSmall) / 4
-                    height: Theme.controlHeight
-                    radius: Theme.radiusControl
+                    height: 96 // design: with the row above, fills the card's two rows
+                    radius: Theme.radiusField
                     color: ours ? Theme.accent : Theme.raised
 
                     Behavior on color {
@@ -161,13 +165,27 @@ Item {
                         }
                     }
 
-                    Symbol {
+                    Column {
                         anchors.centerIn: parent
-                        name: mark.modelData.icon
-                        size: 16
-                        color: mark.ours ? Theme.onAccent : mark.on ? Theme.foreground : Theme.muted
-                        filled: mark.on
+                        spacing: Theme.spaceSmall
                         opacity: mark.on ? 1 : 0.6
+
+                        Symbol {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            name: mark.modelData.icon
+                            size: 20
+                            color: mark.ours ? Theme.onAccent : mark.on ? Theme.foreground : Theme.muted
+                            filled: mark.on
+                        }
+
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: mark.modelData.label
+                            color: mark.ours ? Theme.onAccent : mark.on ? Theme.foreground : Theme.muted
+                            font.pixelSize: Theme.textCaption
+                            font.family: Theme.fontFamily
+                            font.weight: Theme.weightLabel
+                        }
                     }
                 }
             }
