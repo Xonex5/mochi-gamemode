@@ -493,8 +493,13 @@ impl App {
     /// What `mochi ipc gamemode status` prints.
     fn status(&self) -> String {
         let games = self.machine.games();
+        let on = match (self.machine.active(), self.headline().0.as_str()) {
+            (false, _) => "off".to_owned(),
+            (true, "On by hand") => "on, by hand".to_owned(),
+            (true, games) => format!("on, for {games}"),
+        };
         let mut lines = vec![
-            format!("Game mode: {}", self.headline().0),
+            format!("Game mode: {on}"),
             format!(
                 "Automatic: {}",
                 if self.machine.auto() { "on" } else { "off" }

@@ -412,7 +412,7 @@ async fn the_actions_turn_it_on_and_off_by_hand() {
     mochid.command(2, "status", None).await;
     mochid.talk(SOON).await;
     let status = mochid.replies[1].1.clone().unwrap();
-    assert!(status.contains("Game mode: On by hand"), "{status}");
+    assert!(status.starts_with("Game mode: on, by hand\n"), "{status}");
     assert!(
         status.contains("Do not disturb: on, by game mode"),
         "{status}"
@@ -450,6 +450,15 @@ async fn the_actions_turn_it_on_and_off_by_hand() {
     assert_eq!(mochid.take_calls().len(), 3);
     assert_eq!(mochid.state["active"], false);
     assert_eq!(mochid.state["detail"], "Game mode is off for this game");
+
+    mochid.command(8, "status", None).await;
+    mochid.talk(SOON).await;
+    let status = mochid.replies.pop().unwrap().1.unwrap();
+    assert!(status.starts_with("Game mode: off\n"), "{status}");
+    assert!(
+        status.contains("Game: Terraria [105600], game mode turned off for it"),
+        "{status}"
+    );
 
     mochid.command(7, "explode", None).await;
     mochid.talk(SOON).await;
