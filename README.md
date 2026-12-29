@@ -53,7 +53,7 @@ In `~/.config/mochi/plugins.toml`:
 
 ```toml
 [plugins.gamemode]
-source = "path:plugins/gamemode"
+source = "git:github.com/Xonex5/mochi-gamemode"
 ```
 
 Install it, which builds the backend, and add `"gamemode"` to `modules` in `~/.config/mochi/config.toml`:

@@ -379,8 +379,8 @@ mod tests {
     }
 
     /// What Steam runs for Dead by Daylight under Proton, and for Terraria.
-    const PROTON: &str = "/home/xo/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=381210 -- /home/xo/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- /home/xo/.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/_v2-entry-point --verb=waitforexitandrun -- /home/xo/.local/share/Steam/steamapps/common/Proton/proton waitforexitandrun DeadByDaylight.exe";
-    const NATIVE: &str = "/home/xo/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=105600 -- /home/xo/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- /home/xo/.local/share/Steam/steamapps/common/Terraria/Terraria";
+    const PROTON: &str = "/home/you/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=381210 -- /home/you/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- /home/you/.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/_v2-entry-point --verb=waitforexitandrun -- /home/you/.local/share/Steam/steamapps/common/Proton/proton waitforexitandrun DeadByDaylight.exe";
+    const NATIVE: &str = "/home/you/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=105600 -- /home/you/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- /home/you/.local/share/Steam/steamapps/common/Terraria/Terraria";
 
     #[test]
     fn steam_games_are_found_by_their_reaper_native_or_proton() {
@@ -390,15 +390,15 @@ mod tests {
             // What runs under them isn't a game of its own.
             process(
                 12,
-                "/home/xo/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- /home/xo/.local/share/Steam/steamapps/common/Terraria/Terraria",
+                "/home/you/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- /home/you/.local/share/Steam/steamapps/common/Terraria/Terraria",
             ),
             process(
                 13,
-                "/home/xo/.local/share/Steam/steamapps/common/Proton/files/bin/wineserver",
+                "/home/you/.local/share/Steam/steamapps/common/Proton/files/bin/wineserver",
             ),
             process(
                 14,
-                "/home/xo/.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/pressure-vessel/bin/pv-adverb --generate-locales",
+                "/home/you/.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/pressure-vessel/bin/pv-adverb --generate-locales",
             ),
         ];
         // A native game's window has a class of its own.
@@ -418,15 +418,15 @@ mod tests {
         let processes = [
             process(
                 1,
-                "/home/xo/.local/share/Steam/ubuntu12_32/steam -srt-logger-opened",
+                "/home/you/.local/share/Steam/ubuntu12_32/steam -srt-logger-opened",
             ),
             process(
                 2,
-                "/home/xo/.local/share/Steam/ubuntu12_64/steamwebhelper --type=renderer",
+                "/home/you/.local/share/Steam/ubuntu12_64/steamwebhelper --type=renderer",
             ),
             process(
                 3,
-                "/home/xo/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=431960 -- /home/xo/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- wallpaper64.exe",
+                "/home/you/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=431960 -- /home/you/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- wallpaper64.exe",
             ),
         ];
         let windows = [
@@ -468,8 +468,8 @@ mod tests {
 
     #[test]
     fn minecraft_is_found_from_prism_and_lunar_not_their_launchers() {
-        let prism = "/usr/lib/jvm/java-21-openjdk/bin/java -Xms512m -Xmx8192m -Djava.library.path=/home/xo/.local/share/PrismLauncher/instances/26.4/natives -cp /usr/share/PrismLauncher/NewLaunch.jar org.prismlauncher.EntryPoint";
-        let lunar = "/home/xo/.lunarclient/jre/zulu/bin/java --add-modules jdk.naming.dns -cp genesis-0.1.0-SNAPSHOT-all.jar com.moonsworth.lunar.genesis.Genesis --version 1.21";
+        let prism = "/usr/lib/jvm/java-21-openjdk/bin/java -Xms512m -Xmx8192m -Djava.library.path=/home/you/.local/share/PrismLauncher/instances/26.4/natives -cp /usr/share/PrismLauncher/NewLaunch.jar org.prismlauncher.EntryPoint";
+        let lunar = "/home/you/.lunarclient/jre/zulu/bin/java --add-modules jdk.naming.dns -cp genesis-0.1.0-SNAPSHOT-all.jar com.moonsworth.lunar.genesis.Genesis --version 1.21";
         let launchers = [
             process(30, "prismlauncher"),
             process(31, "/tmp/.mount_Lunar/lunarclient --no-sandbox"),
@@ -597,7 +597,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("gamemode-proc-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         for (pid, line) in [
-            ("100", &b"/home/xo/.local/share/Steam/ubuntu12_32/reaper\0SteamLaunch\0AppId=504230\0--\0Celeste\0"[..]),
+            ("100", &b"/home/you/.local/share/Steam/ubuntu12_32/reaper\0SteamLaunch\0AppId=504230\0--\0Celeste\0"[..]),
             ("101", b"/usr/bin/fish\0"),
             ("102", b""),
             ("self", b"java\0"),
