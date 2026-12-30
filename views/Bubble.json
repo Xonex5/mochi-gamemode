@@ -1,0 +1,11 @@
+{
+  "root": {
+    "type": "row",
+    "width": 26,
+    "height": 26,
+    "justify": "center",
+    "children": [
+      {"type": "symbol", "name": "sports_esports", "size": 16, "color": "accent", "filled": true}
+    ]
+  }
+}

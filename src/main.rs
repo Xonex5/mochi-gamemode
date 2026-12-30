@@ -49,6 +49,9 @@ const BLIND_LOOK: Duration = Duration::from_secs(30);
 const WINDOWS_TIMEOUT: Duration = Duration::from_secs(2);
 /// How long a module has to answer a call.
 const CALL_TIMEOUT: Duration = Duration::from_secs(10);
+/// How long the card's title can be, in characters: a JSON view doesn't cut
+/// long text, and a game known by its window can have a long title.
+const TITLE_CHARS: usize = 44;
 /// How long values saved before the last boot wait for their module.
 const STALE_MS: u64 = 30_000;
 
@@ -252,7 +255,8 @@ struct App {
     /// known one, then a window title, then the key.
     names: HashMap<String, (u8, String)>,
     published: Value,
-    bubble: Option<(BubbleId, Value)>,
+    /// The bubble while it shows, with its tooltip.
+    bubble: Option<(BubbleId, String)>,
 }
 
 impl App {
@@ -585,7 +589,7 @@ impl App {
             "active": self.machine.active(),
             "auto": self.machine.auto(),
             "manual": self.machine.manual(),
-            "title": title,
+            "title": shortened(&title, TITLE_CHARS),
             "detail": detail,
             "games": self.machine.games().iter().map(|game| json!({
                 "key": game.key,
@@ -606,25 +610,21 @@ impl App {
             ctx.publish_state(view.clone());
             self.published = view;
         }
-        let payload = (self.show_bubble && self.machine.active()).then(|| {
-            json!({
-                "title": self.published["title"],
-                "detail": self.published["detail"],
-            })
+        let tooltip = (self.show_bubble && self.machine.active()).then(|| {
+            let (title, detail) = self.headline();
+            format!("Game mode · {title} · {detail}")
         });
-        match (payload, &mut self.bubble) {
-            (Some(payload), None) => {
+        match (tooltip, &self.bubble) {
+            // The first one, or a new tooltip: the same key replaces the
+            // bubble in place, and an update would change only its payload.
+            (Some(tooltip), shown) if shown.as_ref().is_none_or(|(_, old)| *old != tooltip) => {
                 let spec = BubbleSpec::new("Bubble")
                     .key("game")
                     .area(Area::Right)
                     .group("status")
                     .order(-2)
-                    .payload(payload.clone());
-                self.bubble = Some((ctx.show_bubble(spec), payload));
-            }
-            (Some(payload), Some((id, shown))) if payload != *shown => {
-                ctx.update_bubble(*id, payload.clone());
-                *shown = payload;
+                    .tooltip(tooltip.clone());
+                self.bubble = Some((ctx.show_bubble(spec), tooltip));
             }
             (None, Some((id, _))) => {
                 ctx.hide_bubble(*id);
@@ -633,6 +633,15 @@ impl App {
             _ => {}
         }
     }
+}
+
+/// `text`, cut to `most` characters with an ellipsis when it's longer.
+fn shortened(text: &str, most: usize) -> String {
+    if text.chars().count() <= most {
+        return text.to_owned();
+    }
+    let kept: String = text.chars().take(most.saturating_sub(1)).collect();
+    format!("{}…", kept.trim_end())
 }
 
 /// `["Do not disturb", "Performance"]` as "Do not disturb, performance".

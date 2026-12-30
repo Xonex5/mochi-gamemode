@@ -5,7 +5,7 @@
 [plugin]
 id = "gamemode"
 name = "Game mode"
-version = "0.1.0"
+version = "0.2.0"
 description = "Do not disturb, performance and keep awake while a game runs, put back when it closes"
 authors = ["Xonex5"]
 api = 1

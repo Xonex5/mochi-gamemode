@@ -40,7 +40,7 @@ The plugin writes each file to a temporary file and renames it, so a crash leave
 
 ## Needs
 
-- Mochi 0.4.8 or later.
+- Mochi 0.5.0 or later. The last version for Mochi 0.4.8 is commit `a8c3b98`.
 - Each of these is optional. Game mode skips a module that is not enabled.
   - The `notifications` module, for do not disturb.
   - The `power` module, for keep awake and the power profile. The profile also needs power-profiles-daemon, or another service with the same interface such as tuned-ppd, with a `performance` profile.

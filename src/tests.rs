@@ -74,7 +74,8 @@ struct Mochid {
     /// What was on disk when each call came.
     held_at_call: Vec<Value>,
     state: Value,
-    bubble: Option<Value>,
+    /// The tooltip of the bubble that shows.
+    bubble: Option<String>,
     replies: Vec<(u64, Option<String>, Option<String>)>,
     lasting: PathBuf,
     focus: u32,
@@ -238,8 +239,10 @@ impl Mochid {
                     self.send(ToPlugin::CallResult { id, error, output }).await;
                 }
                 FromPlugin::PublishState { state } => self.state = state,
-                FromPlugin::ShowBubble { spec, .. } => self.bubble = Some(spec.payload),
-                FromPlugin::UpdateBubble { payload, .. } => self.bubble = Some(payload),
+                FromPlugin::ShowBubble { spec, .. } => {
+                    assert_eq!(spec.key.as_deref(), Some("game"));
+                    self.bubble = spec.tooltip;
+                }
                 FromPlugin::HideBubble { .. } => self.bubble = None,
                 FromPlugin::Reply { id, output, error } => self.replies.push((id, output, error)),
                 other => panic!("unexpected message {other:?}"),
@@ -312,7 +315,10 @@ async fn a_game_turns_things_on_and_closing_it_puts_them_back() {
     );
     assert_eq!(mochid.state["dnd"], json!({ "on": true, "status": "on" }));
     assert_eq!(mochid.state["games"][0]["key"], TERRARIA);
-    assert_eq!(mochid.bubble.as_ref().unwrap()["title"], "Terraria");
+    assert_eq!(
+        mochid.bubble.as_deref(),
+        Some("Game mode · Terraria · Do not disturb, performance, keep awake, crosshair")
+    );
 
     // The user turns do not disturb off by hand: it stays off.
     mochid.set("notifications", "dnd", false.into()).await;
@@ -321,6 +327,10 @@ async fn a_game_turns_things_on_and_closing_it_puts_them_back() {
     assert_eq!(
         mochid.state["dnd"],
         json!({ "on": false, "status": "yours" })
+    );
+    assert_eq!(
+        mochid.bubble.as_deref(),
+        Some("Game mode · Terraria · Performance, keep awake, crosshair")
     );
     assert_eq!(desk.held()["dnd"], Value::Null);
 
@@ -550,6 +560,14 @@ fn the_settings_example_is_the_defaults() {
         "performance",
     ];
     assert_eq!(listed, all);
+}
+
+#[test]
+fn a_long_title_is_cut() {
+    assert_eq!(shortened("Terraria", 8), "Terraria");
+    assert_eq!(shortened("Dead by Daylight", 9), "Dead by…");
+    assert_eq!(shortened("éééé", 4), "éééé");
+    assert_eq!(shortened("éééé", 3), "éé…");
 }
 
 #[test]

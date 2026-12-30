@@ -1,0 +1,106 @@
+{
+  "local": {
+    "marks": [
+      {"key": "dnd", "icon": "moon", "label": "Do not disturb"},
+      {"key": "performance", "icon": "bolt", "label": "Performance"},
+      {"key": "awake", "icon": "coffee", "label": "Keep awake"},
+      {"key": "crosshair", "icon": "gps_fixed", "label": "Crosshair"}
+    ]
+  },
+  "hidden": "=payload == null",
+  "root": {
+    "type": "column",
+    "gap": "medium",
+    "align": "stretch",
+    "children": [
+      {
+        "type": "row",
+        "height": "row",
+        "gap": "medium",
+        "children": [
+          {
+            "type": "row",
+            "width": "row",
+            "height": "row",
+            "justify": "center",
+            "radius": "field",
+            "background": "=payload.active ? 'accent' : 'raised'",
+            "on-click": {"command": ["gamemode", "=payload.active ? 'off' : 'on'"]},
+            "children": [
+              {
+                "type": "symbol",
+                "name": "sports_esports",
+                "size": 22,
+                "color": "=payload.active ? 'on-accent' : 'muted'",
+                "filled": "=payload.active"
+              }
+            ]
+          },
+          {
+            "type": "scroll",
+            "horizontal": true,
+            "grow": true,
+            "height": 36,
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {"type": "text", "text": "=payload.title", "size": "title", "weight": "title"},
+                  {"type": "text", "text": "=payload.detail", "color": "muted"}
+                ]
+              }
+            ]
+          },
+          {"type": "text", "text": "Auto", "size": "caption", "weight": "label", "color": "muted"},
+          {
+            "type": "switch",
+            "checked": "=payload.auto ?? true",
+            "on-change": {"command": ["gamemode", "auto", "=value ? 'on' : 'off'"]}
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "gap": "small",
+        "children": [
+          {
+            "type": "column",
+            "for": "=local.marks",
+            "as": "mark",
+            "key": "=mark.key",
+            "grow": true,
+            "height": 96,
+            "align": "center",
+            "justify": "center",
+            "radius": "field",
+            "background": "=payload[mark.key].on && payload[mark.key].status == 'on' ? 'accent' : 'raised'",
+            "children": [
+              {
+                "type": "column",
+                "gap": "small",
+                "align": "center",
+                "opacity": "=payload[mark.key].on ? 1 : 0.6",
+                "children": [
+                  {
+                    "type": "symbol",
+                    "name": "=mark.icon",
+                    "size": 20,
+                    "color": "=!payload[mark.key].on ? 'muted' : payload[mark.key].status == 'on' ? 'on-accent' : 'foreground'",
+                    "filled": "=payload[mark.key].on"
+                  },
+                  {
+                    "type": "text",
+                    "text": "=mark.label",
+                    "size": "caption",
+                    "weight": "label",
+                    "color": "=!payload[mark.key].on ? 'muted' : payload[mark.key].status == 'on' ? 'on-accent' : 'foreground'"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
